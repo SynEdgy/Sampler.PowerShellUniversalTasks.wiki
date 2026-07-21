@@ -8,6 +8,7 @@
 
 ### Commands
 
+- [Get UniversalDeploymentError](Get-UniversalDeploymentError)
 - [Install UniversalModuleFromRepository](Install-UniversalModuleFromRepository)
 - [Invoke UniversalDeploymentUpload](Invoke-UniversalDeploymentUpload)
 - [New UniversalAutomationRepositoryPackage](New-UniversalAutomationRepositoryPackage)
