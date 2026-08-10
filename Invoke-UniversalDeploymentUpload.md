@@ -7,7 +7,7 @@ Uploads a deployment package to PowerShell Universal.
 
 ```
 Invoke-UniversalDeploymentUpload [-Uri] <String> [-AppToken] <String> [-Path] <String>
- [<CommonParameters>]
+ [[-SkipCertificateCheck] <Boolean>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -49,6 +49,21 @@ Aliases:
 Required: True
 Position: 3
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipCertificateCheck
+Whether to bypass TLS certificate validation for the request.
+
+```yaml
+Type: Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 4
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

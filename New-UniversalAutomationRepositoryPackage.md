@@ -13,7 +13,8 @@ New-UniversalAutomationRepositoryPackage [-BuiltModuleManifest] <String> [-Outpu
 
 ## DESCRIPTION
 Stages the built module and its required modules using the PowerShell
-Universal repository layout, creates repository.psd1, and compresses it.
+Universal repository layout, creates a <ModuleName>.psd1 repository
+manifest, and compresses it.
 
 ## EXAMPLES
 

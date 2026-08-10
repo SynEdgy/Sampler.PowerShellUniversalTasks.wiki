@@ -1,6 +1,6 @@
 # Sampler.PowerShellUniversalTasks
 
-<sup>*Sampler.PowerShellUniversalTasks v0.2.1*</sup>
+<sup>*Sampler.PowerShellUniversalTasks v0.3.0-preview0001*</sup>
 
 `Sampler.PowerShellUniversalTasks` provides reusable Sampler and InvokeBuild tasks
 for packaging and deploying PowerShell modules to PowerShell Universal.

@@ -9,7 +9,8 @@ Resolves PowerShell Universal deployment settings for build tasks.
 Resolve-UniversalServerConfiguration [[-BuildInfo] <Hashtable>] [[-ServerUrl] <String>] [[-AppToken] <String>]
  [[-RepositoryName] <String>] [[-RepositoryUrl] <String>] [[-RepositoryAutoRemove] <Boolean>]
  [[-Unpinned] <Boolean>] [[-RepositoryAutoRemoveWasBound] <Boolean>] [[-UnpinnedWasBound] <Boolean>]
- [-RequireRepository] [<CommonParameters>]
+ [[-SkipCertificateCheck] <Boolean>] [[-SkipCertificateCheckWasBound] <Boolean>] [-RequireRepository]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -141,6 +142,36 @@ Aliases:
 Required: False
 Position: 2
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipCertificateCheck
+Whether to bypass TLS certificate validation for requests to the server.
+
+```yaml
+Type: Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 10
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipCertificateCheckWasBound
+Indicates that SkipCertificateCheck was supplied explicitly.
+
+```yaml
+Type: Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 11
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

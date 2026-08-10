@@ -99,8 +99,8 @@ BuildWorkflow:
     - package_universal_automation_repository
 ```
 
-The package includes a top-level `repository.psd1` and versioned module folders
-under `Modules`.
+The package includes a top-level `<ModuleName>.psd1` repository manifest and
+versioned module folders under `Modules`.
 
 ## publish_universal_automation_repository_to_server
 
@@ -221,6 +221,7 @@ variables:
 | `UniversalRepositoryZipName` | Offline repository zip file name. |
 | `UniversalRepositoryAsModule` | Deployment endpoint `asModule` value. |
 | `UniversalUnpinned` | Deployment endpoint `unpinned` value. |
+| `UniversalSkipCertificateCheck` | Bypass TLS certificate validation on requests to the PowerShell Universal server. |
 | `UniversalDeploymentNotificationDelaySeconds` | Delay before querying notifications. |
 | `UniversalDeploymentNotificationLookbackSeconds` | Fallback lookback window when no deployment start time is recorded. |
 | `UniversalDeploymentNotificationFilter` | Optional title or description filter for deployment errors. |

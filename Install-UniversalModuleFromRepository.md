@@ -8,7 +8,8 @@ Installs a module on PowerShell Universal from a resource repository.
 ```
 Install-UniversalModuleFromRepository [-ServerUrl] <String> [-AppToken] <String> [-ModuleName] <String>
  [-ModuleVersion] <String> [-RepositoryName] <String> [-RepositoryUrl] <String>
- [[-RepositoryAutoRemove] <Boolean>] [<CommonParameters>]
+ [[-RepositoryAutoRemove] <Boolean>] [[-SkipCertificateCheck] <Boolean>] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -125,6 +126,21 @@ Aliases:
 Required: True
 Position: 1
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipCertificateCheck
+Whether to bypass TLS certificate validation for the request.
+
+```yaml
+Type: Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 8
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

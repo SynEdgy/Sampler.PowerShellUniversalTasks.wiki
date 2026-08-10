@@ -16,6 +16,7 @@ UniversalServer:
   UniversalRepositoryZipName:
   UniversalRepositoryAsModule: false
   UniversalUnpinned: true
+  UniversalSkipCertificateCheck: false
   UniversalDeploymentNotificationDelaySeconds: 2
   UniversalDeploymentNotificationLookbackSeconds: 120
   UniversalDeploymentNotificationFilter:
@@ -32,6 +33,7 @@ UniversalServer:
 | `UniversalRepositoryZipName` | `<ProjectName>.<ModuleVersion>.zip` | Optional explicit offline repository package name. |
 | `UniversalRepositoryAsModule` | `false` | Value sent to the deployment endpoint's `asModule` query parameter. |
 | `UniversalUnpinned` | `true` | Value sent to the deployment endpoint's `unpinned` query parameter. |
+| `UniversalSkipCertificateCheck` | `false` | Bypass TLS certificate validation for requests to the PowerShell Universal server. Useful for self-signed certificates. On PowerShell 6 and above this uses the native `Invoke-RestMethod -SkipCertificateCheck` parameter; on Windows PowerShell it temporarily disables `ServicePointManager` certificate validation for the request. |
 | `UniversalDeploymentNotificationDelaySeconds` | `2` | Seconds to wait before querying notifications after deployment. Valid range: 0-300. |
 | `UniversalDeploymentNotificationLookbackSeconds` | `120` | Fallback lookback window when no deployment start time was recorded in the current workflow. Valid range: 1-3600. |
 | `UniversalDeploymentNotificationFilter` | Empty | Optional text that must appear in a deployment error title or description. |
@@ -73,7 +75,7 @@ for `UniversalPSResourceRepositoryName`.
 
 ```text
 PsuRepository/
-|-- repository.psd1
+|-- MyModule.psd1
 `-- Modules/
     |-- MyModule/
     |   `-- 1.0.0/
@@ -86,8 +88,10 @@ dependencies. Dependencies are processed through an iterative queue, matching
 Sampler's packaging approach and avoiding nested recursive calls. The first
 discovery order is retained; when the same module is required again, its
 selection changes only if the newly resolved version is higher.
-`repository.psd1` identifies the project module that PowerShell Universal
-should load from the `Modules` directory.
+`<ModuleName>.psd1` identifies the project module that PowerShell Universal
+should load from the `Modules` directory. It is named after the project
+module rather than a fixed `repository.psd1` name so that PowerShell Universal
+displays the correct module name and prerelease tag during deployment.
 
 Keep `UniversalRepositoryAsModule` set to `false` for this full repository
 layout.
